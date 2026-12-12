@@ -6,18 +6,11 @@
 /*   By: melshata <melshata@student.42amman.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/22 20:27:52 by melshata          #+#    #+#             */
-/*   Updated: 2026/11/22 20:27:53 by melshata         ###   ########.fr       */
+/*   Updated: 2026/12/10 22:02:18 by melshata         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <iostream>
-
-int	ft_toupper(int c)
-{
-	if (c <= 'z' && c >= 'a')
-		c -= 32;
-	return (c);
-}
 
 int main(int ac, char **av)
 {
@@ -28,7 +21,7 @@ int main(int ac, char **av)
 		str = av[1];
 	for (int i = 0; str[i] != '\0'; i++)
 	{
-		std::cout << char(ft_toupper(str[i]));
+		std::cout << std::toupper((str[i]));
 	}
 	std::cout << "\n";
 	return 0;

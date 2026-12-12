@@ -1,20 +1,24 @@
+NAME = phonebook
 
-CFILES = phonebook.cpp
-CC = c++
-CFLAGS = -Werror -Wall -Wextra -std=c++98
-OBJ = $(CFILES:.cpp=.o)
+CXX = c++
+CXXFLAGS = -Wall -Wextra -Werror -std=c++98
+SRC = main.cpp Contact.cpp PhoneBook.cpp
+OBJ = $(SRC:.cpp=.o)
 
 all: $(NAME)
-	
-$(NAME):$(OBJ)
-	ar rcs $(NAME) $(OBJ)
 
-vv:
-	c++ -Wall -Werror -Wextra $(files) -std=c++98 -v
+$(NAME): $(OBJ)
+	$(CXX) $(CXXFLAGS) $(OBJ) -o $(NAME)
+
+%.o: %.cpp
+	$(CXX) $(CXXFLAGS) -c $< -o $@
 
 clean:
-	rm -f $(target)
+	rm -f $(OBJ)
 
 fclean: clean
+	rm -f $(NAME)
 
-re: clean all
+re: fclean all
+
+.PHONY: all clean fclean re

@@ -1,67 +1,46 @@
 #include "Contact.hpp"
-#include <iostream>
 
-Contact::Contact(void)
+Contact::Contact()
 {
 }
 
-Contact::~Contact(void)
+void Contact::setFirstName(std::string value)
 {
+    firstName = value;
 }
-
-void	Contact::setContact(const std::string &firstName,
-			const std::string &lastName,
-			const std::string &nickname,
-			const std::string &phoneNumber,
-			const std::string &darkestSecret)
+void Contact::setLastName(std::string value)
 {
-	_firstName = firstName;
-	_lastName = lastName;
-	_nickname = nickname;
-	_phoneNumber = phoneNumber;
-	_darkestSecret = darkestSecret;
+    lastName = value;
 }
-
-void	Contact::clear(void)
+void Contact::setNickname(std::string value)
 {
-	_firstName.clear();
-	_lastName.clear();
-	_nickname.clear();
-	_phoneNumber.clear();
-	_darkestSecret.clear();
+    nickname = value;
 }
-
-void	Contact::displayFull(void) const
+void Contact::setPhoneNumber(std::string value)
+{   
+    phoneNumber = value;
+}
+void Contact::setDarkestSecret(std::string value)
 {
-	std::cout << "First Name:     " << _firstName << std::endl;
-	std::cout << "Last Name:      " << _lastName << std::endl;
-	std::cout << "Nickname:       " << _nickname << std::endl;
-	std::cout << "Phone Number:   " << _phoneNumber << std::endl;
-	std::cout << "Darkest Secret: " << _darkestSecret << std::endl;
+    darkestSecret = value;
 }
-
-const std::string	&Contact::getFirstName(void) const
+std::string Contact::getFirstName() const
 {
-	return (_firstName);
+    return firstName;
 }
-
-const std::string	&Contact::getLastName(void) const
+std::string Contact::getLastName() const
 {
-	return (_lastName);
+    return lastName;
 }
-
-const std::string	&Contact::getNickname(void) const
+std::string Contact::getNickname() const
+{   
+    return nickname;
+}
+std::string Contact::getPhoneNumber() const
 {
-	return (_nickname);
+    return phoneNumber;
 }
-
-const std::string	&Contact::getPhoneNumber(void) const
+std::string Contact::getDarkestSecret() const
 {
-	return (_phoneNumber);
+    return darkestSecret;
 }
-
-const std::string	&Contact::getDarkestSecret(void) const
-{
-	return (_darkestSecret);
-}
-

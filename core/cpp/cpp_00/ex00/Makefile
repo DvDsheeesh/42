@@ -1,38 +1,31 @@
+NAME		= megaphone
+CXX			= c++
+CXXFLAGS	= -Wall -Wextra -Werror -std=c++98
 
-# all:
-# 	c++ -Wall -Werror -Wextra $(files) -std=c++98 -o $(target)
-
-# vv:
-# 	c++ -Wall -Werror -Wextra $(files) -std=c++98 -v
-
-CFILES = megaphone.cpp
-CC = c++
-CFLAGS = -Werror -Wall -Wextra -std=c++98 -v
-OBJ = $(CFILES:.cpp=.o)
+SRCS		= megaphone.cpp
+OBJS		= $(SRCS:.cpp=.o)
 
 all: $(NAME)
-	
-$(NAME):$(OBJ)
-	ar rcs $(NAME) $(OBJ)
 
-fclean:
-	rm -f $(OBJ) $(NAME)
+$(NAME): $(OBJS)
+	$(CXX) $(CXXFLAGS) $(OBJS) -o $(NAME)
+
+%.o: %.cpp
+	$(CXX) $(CXXFLAGS) -c $< -o $@
 
 clean:
-	rm -f $(OBJ)
+	rm -f $(OBJS)
+
+fclean: clean
+	rm -f $(NAME)
 
 re: fclean all
 
-run: re
-	./$(target) "shhhhh... I think the students are asleep..."
-	@echo
-	./$(target) "Damnit, I'm stuck in a loop!"
-	@echo
-	./$(target) "I love having extra bacon for my 7XL-double-cheese-triple-pickle-specialketchup burger. I really do!"
-	@echo
-	./$(target) "STOP CALLING ME SHIRLEY"
-	@echo
-	./$(target)
-	@echo
+run: all
+	./$(NAME) "shhhhh... I think the students are asleep..."
+	./$(NAME) Damnit " ! " "Sorry students, I thought this thing was off."
+	./$(NAME) "I love having extra bacon for my 7XL-double-cheese-triple-pickle-specialketchup burger. I really do!"
+	./$(NAME)
 
-.PHONY: all clean fclean re
+.PHONY: all clean fclean re run
+

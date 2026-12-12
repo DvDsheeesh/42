@@ -1,35 +1,31 @@
 #ifndef CONTACT_HPP
-# define CONTACT_HPP
+#define CONTACT_HPP
 
-# include <string>
+#include <string>
 
 class Contact
 {
-	private:
-		std::string	_firstName;
-		std::string	_lastName;
-		std::string	_nickname;
-		std::string	_phoneNumber;
-		std::string	_darkestSecret;
+private:
+    std::string firstName;
+    std::string lastName;
+    std::string nickname;
+    std::string phoneNumber;
+    std::string darkestSecret;
 
-	public:
-		Contact(void);
-		~Contact(void);
+public:
+    Contact();
 
-		void				setContact(const std::string &firstName,
-								const std::string &lastName,
-								const std::string &nickname,
-								const std::string &phoneNumber,
-								const std::string &darkestSecret);
-		void				clear(void);
-		void				displayFull(void) const;
+    void setFirstName(std::string value);
+    void setLastName(std::string value);
+    void setNickname(std::string value);
+    void setPhoneNumber(std::string value);
+    void setDarkestSecret(std::string value);
 
-		const std::string	&getFirstName(void) const;
-		const std::string	&getLastName(void) const;
-		const std::string	&getNickname(void) const;
-		const std::string	&getPhoneNumber(void) const;
-		const std::string	&getDarkestSecret(void) const;
+    std::string getFirstName() const;
+    std::string getLastName() const;
+    std::string getNickname() const;
+    std::string getPhoneNumber() const;
+    std::string getDarkestSecret() const;
 };
 
 #endif
-

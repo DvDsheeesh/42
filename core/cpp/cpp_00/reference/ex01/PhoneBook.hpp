@@ -1,27 +1,22 @@
 #ifndef PHONEBOOK_HPP
-# define PHONEBOOK_HPP
+#define PHONEBOOK_HPP
 
-# include "Contact.hpp"
-# include <string>
+#include "Contact.hpp"
+#include <iostream>
+#include <cctype>
 
 class PhoneBook
 {
-	private:
-		Contact	_contacts[8];
-		int		_count;
-		int		_nextIndex;
+private:
+    Contact contacts[8];
+    int index;
+    int count;
 
-		static bool			_isBlank(const std::string &str);
-		static bool			_promptField(const std::string &prompt, std::string &out);
-		static std::string	_formatField(const std::string &str);
+public:
+    PhoneBook();
 
-	public:
-		PhoneBook(void);
-		~PhoneBook(void);
-
-		void	addContact(void);
-		void	searchContacts(void) const;
+    void addContact();
+    void searchContacts();
 };
 
 #endif
-
