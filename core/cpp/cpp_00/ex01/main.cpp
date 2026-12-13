@@ -12,8 +12,6 @@ int main()
 		std::cout << "Enter command (ADD, SEARCH, EXIT): ";
 		if (!std::getline(std::cin, command))
 			break;
-		for (size_t i = 0; i < command.length(); i++)
-            command[i] = std::toupper(command[i]);
 
 		if (command == "ADD")
 			phoneBook.addContact();
