@@ -11,10 +11,10 @@ class PhoneBook
 		int		count;
 
 	public:
-    PhoneBook();
+		PhoneBook();
 
-    void addContact();
-    void searchContacts();
+		void addContact();
+		void searchContacts();
 };
 
 #endif

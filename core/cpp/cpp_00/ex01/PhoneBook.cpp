@@ -16,28 +16,42 @@ PhoneBook::PhoneBook()
 
 /// Input validation functions ///
 
-int	validate_strings(std::string str)
+std::string	getValidatedString()
 {
-	if (str.empty())
-		return 0;
-	for (std::string::size_type i = 0; i < str.length(); i++)
-	{
-		if (!(std::isalnum(str[i]) || str[i] == '_'))
-			return 0;
-	}
-	return 1;
+    std::string input;
+
+    while (true)
+    {
+        if (!std::getline(std::cin, input))
+            return std::string();
+        if (!input.empty())
+            return input;
+
+        std::cout << "Input cannot be empty!" << std::endl;
+    }
 }
 
-int	validate_phone_num(std::string str)
+std::string	validatePhoneNum()
 {
-	if (str.empty())
-		return 0;
-	for (std::string::size_type i = 0; i < str.length(); i++)
+	std::string input;
+
+	while (true)
 	{
-		if (!std::isdigit(str[i]))
-			return 0;
+        if (!std::getline(std::cin, input))
+            return std::string();
+		if (input.empty())
+		{
+			std::cout << "Input cannot be empty!" << std::endl;
+			continue;
+		}
+
+		for (std::string::size_type i = 0; i < input.length(); i++)
+		{
+			if (!std::isdigit(input[i]))
+				return 0;
+		}
+		return input;
 	}
-	return 1;
 }
 
 /// PhoneBook functions ///
@@ -48,50 +62,20 @@ void	PhoneBook::addContact()
 
 	std::string in_str;
 
-	do
-	{
-		std::cout << "first name: ";
-		if (!std::getline(std::cin, in_str))
-			return;
-		if (!validate_strings(in_str))
-			std::cout << "Use letters and underscores only.\n";
-	} while (!validate_strings(in_str));
-	newContact.setFirstName(in_str);
+	std::cout << "first name: ";
+	newContact.setFirstName(getValidatedString());
 
-	do
-	{
-		std::cout << "Last Name: ";
-		if (!std::getline(std::cin, in_str))
-			return;
-		if (!validate_strings(in_str))
-			std::cout << "Use letters and underscores only.\n";
-	} while (!validate_strings(in_str));
-	newContact.setLastName(in_str);
+	std::cout << "Last Name: ";
+	newContact.setLastName(getValidatedString());
 
-	do
-	{
-		std::cout << "Nickname: ";
-		if (!std::getline(std::cin, in_str))
-			return;
-		if (!validate_strings(in_str))
-			std::cout << "Use letters and underscores only.\n";
-	} while (!validate_strings(in_str));
-	newContact.setNickname(in_str);
+	std::cout << "Nickname: ";
+	newContact.setNickname(getValidatedString());
 
-	do
-	{
-		std::cout << "Phone Number: ";
-		if (!std::getline(std::cin, in_str))
-			return;
-		if (!validate_phone_num(in_str))
-			std::cout << "Use digits only.\n";
-	} while (!validate_phone_num(in_str));
-	newContact.setPhoneNumber(in_str);
+	std::cout << "Phone Number: ";
+	newContact.setPhoneNumber(validatePhoneNum());
 
 	std::cout << "Darkest Secret: ";
-	if (!std::getline(std::cin, in_str))
-		return;
-	newContact.setDarkestSecret(in_str);
+	newContact.setDarkestSecret(getValidatedString());
 
 	contacts[count % 8] = newContact;
 	count++;
@@ -101,14 +85,14 @@ void	PhoneBook::addContact()
 
 /// Searching Utils ///
 
-std::string format_field(const std::string &str)
+std::string formatField(const std::string &str)
 {
 	if (str.length() > 10)
 		return str.substr(0, 9) + ".";
 	return str;
 }
 
-void	print_table(const Contact contacts[8], int count)
+void	printTable(const Contact contacts[8], int count)
 {
 	std::cout << std::setw(10) << "Index" << "|"
 		<< std::setw(10) << "First Name" << "|"
@@ -117,28 +101,20 @@ void	print_table(const Contact contacts[8], int count)
 	for (int i = 0; i < (count < 8 ? count : 8); i++)
 	{
 		std::cout << std::setw(10) << i << "|"
-			<< std::setw(10) << format_field(contacts[i].getFirstName()) << "|"
-			<< std::setw(10) << format_field(contacts[i].getLastName()) << "|"
-			<< std::setw(10) << format_field(contacts[i].getNickname()) << std::endl;
+			<< std::setw(10) << formatField(contacts[i].getFirstName()) << "|"
+			<< std::setw(10) << formatField(contacts[i].getLastName()) << "|"
+			<< std::setw(10) << formatField(contacts[i].getNickname()) << std::endl;
 	}
 }
 
-int	ask_valid_index(int count)
+int	askValidIndex(int count)
 {
-	std::string input;
-	long index;
+	long	index;
 
 	while (true)
 	{
 		std::cout << "Enter index: ";
-		if (!std::getline(std::cin, input))
-			return -1;
-		if (!validate_phone_num(input))
-		{
-			std::cout << "Enter digits only.\n";
-			continue;
-		}
-		index = std::atoi(input.c_str());
+		index = std::atoi(validatePhoneNum().c_str());
 		if (index < count && index < 8)
 			return (index);
 		std::cout << "Invalid index. Enter a number from 0 to "
@@ -146,7 +122,7 @@ int	ask_valid_index(int count)
 	}
 }
 
-void	print_contact_details(const Contact &contact)
+void	printContactDetails(const Contact &contact)
 {
 	std::cout << "First Name: " << contact.getFirstName() << std::endl;
 	std::cout << "Last Name: " << contact.getLastName() << std::endl;
@@ -163,9 +139,9 @@ void	PhoneBook::searchContacts()
         return;
     }
 
-	print_table(contacts, count);
-	int selected_index = ask_valid_index(count);
+	printTable(contacts, count);
+	int selected_index = askValidIndex(count);
 	if (selected_index < 0)
 		return;
-	print_contact_details(contacts[selected_index]);
+	printContactDetails(contacts[selected_index]);
 }
