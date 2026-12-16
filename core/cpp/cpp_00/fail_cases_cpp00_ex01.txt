@@ -1,0 +1,46 @@
+ADD
+
+Invalid
+0first
+
+123ABC
+123ABC
+999
+Secret
+
+ADD
+Valid
+Valid
+Valid
+12-345
+123456
++123456
+Valid secret
+
+ADD
+Valid
+Valid
+Valid
+123456
+Valid secret
+
+SEARCH
+-1
+abc
+999999
+0
+
+ADD
+Valid
+Valid
+Valid
+0000000000
+Valid secret
+
+SEARCH
+8
+
+SEARCH
+1
+
+EXIT

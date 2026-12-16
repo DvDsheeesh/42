@@ -1,0 +1,78 @@
+
+SEARCH
+
+ADD
+Alex
+O'Neill-Smith
+alex_42
+0123456789
+Knows all the secrets
+
+ADD
+Bob
+Builder
+Bobby
+987654321
+Secret with spaces
+
+ADD
+Charlie
+Van-Derberg
+Chuck
+5550001
+Third secret
+
+ADD
+Diana
+Prince
+Wonder
+111222333
+Fourth secret
+
+ADD
+Eve
+Stone
+Evie
+444555666
+Fifth secret
+
+ADD
+Frank
+Muller
+Frankie
+777888999
+Sixth secret
+
+ADD
+Grace
+Hopper
+Amazing-Grace
+123123123
+Seventh secret
+
+ADD
+123456789012345678901234567890
+ExactlyEleven
+Nickname
+0000000000
+This secret is deliberately very long: 1234567890-abcdefghijklmnopqrstuvwxyz
+
+SEARCH
+0
+
+SEARCH
+7
+
+ADD
+Replacement
+Last-Name
+New_Nickname
+2468013579
+Replaced contact
+
+SEARCH
+1
+
+UNKNOWN
+
+EXIT
