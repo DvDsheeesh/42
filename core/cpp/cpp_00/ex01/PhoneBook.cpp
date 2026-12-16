@@ -28,6 +28,7 @@ std::string	getValidatedString()
             return input;
 
         std::cout << "Input cannot be empty!" << std::endl;
+		std::cout << "Enter again: ";
     }
 }
 
@@ -37,12 +38,14 @@ std::string	validatePhoneNum()
 
 	if (!std::getline(std::cin, input))
 	{
-		std::cout << "Input error, re enter:" << std::endl;
+		std::cout << "Input error" << std::endl;
+		std::cout << "Enter again: ";
 		return validatePhoneNum();
 	}
 	if (input.empty())
 	{
 		std::cout << "Input cannot be empty!" << std::endl;
+		std::cout << "Enter again: ";
 		return validatePhoneNum();
 	}
 
@@ -51,6 +54,7 @@ std::string	validatePhoneNum()
 		if (!std::isdigit(input[i]))
 		{
 			std::cout << "Only numbers are valid!" << std::endl;
+			std::cout << "Enter again: ";
 			return validatePhoneNum();
 		}
 	}
