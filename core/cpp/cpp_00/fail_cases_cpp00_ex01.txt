@@ -13,8 +13,8 @@ Valid
 Valid
 Valid
 12-345
-123456
 +123456
+123456
 Valid secret
 
 ADD
