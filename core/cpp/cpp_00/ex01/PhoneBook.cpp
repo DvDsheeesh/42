@@ -35,23 +35,26 @@ std::string	validatePhoneNum()
 {
 	std::string input;
 
-	while (true)
+	if (!std::getline(std::cin, input))
 	{
-        if (!std::getline(std::cin, input))
-            return std::string();
-		if (input.empty())
-		{
-			std::cout << "Input cannot be empty!" << std::endl;
-			continue;
-		}
-
-		for (std::string::size_type i = 0; i < input.length(); i++)
-		{
-			if (!std::isdigit(input[i]))
-				return 0;
-		}
-		return input;
+		std::cout << "Input error, re enter:" << std::endl;
+		return validatePhoneNum();
 	}
+	if (input.empty())
+	{
+		std::cout << "Input cannot be empty!" << std::endl;
+		return validatePhoneNum();
+	}
+
+	for (size_t i = 0; i < input.length(); i++)
+	{
+		if (!std::isdigit(input[i]))
+		{
+			std::cout << "Only numbers are valid!" << std::endl;
+			return validatePhoneNum();
+		}
+	}
+	return input;
 }
 
 /// PhoneBook functions ///
