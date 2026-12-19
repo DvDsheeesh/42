@@ -16,7 +16,7 @@ int main(void) {
 	harl.complain("ERROR");
 
 	std::cout << "\n--- Testing Invalid Input ---" << std::endl;
-	harl.complain("bananaaaaaaa");
+	harl.complain("TATAKAE");
 
 	return 0;
 }
