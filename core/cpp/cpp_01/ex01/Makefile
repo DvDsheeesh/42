@@ -1,23 +1,20 @@
 NAME = zombieHorde
+
 CXX = c++
 CXXFLAGS = -Wall -Wextra -Werror -std=c++98
-DEPFLAGS = -MMD -MP
-SRCS = main.cpp Zombie.cpp zombieHorde.cpp
-OBJS = $(SRCS:.cpp=.o)
-DEPS = $(SRCS:.cpp=.d)
+SRC = main.cpp Zombie.cpp zombieHorde.cpp
+OBJ = $(SRC:.cpp=.o)
 
 all: $(NAME)
 
--include $(DEPS)
-
-$(NAME): $(OBJS)
-	$(CXX) $(CXXFLAGS) $(OBJS) -o $(NAME)
+$(NAME): $(OBJ)
+	$(CXX) $(CXXFLAGS) $(OBJ) -o $(NAME)
 
 %.o: %.cpp
-	$(CXX) $(CXXFLAGS) $(DEPFLAGS) -c $< -o $@
+	$(CXX) $(CXXFLAGS) -c $< -o $@
 
 clean:
-	rm -f $(OBJS) $(DEPS)
+	rm -f $(OBJ)
 
 fclean: clean
 	rm -f $(NAME)

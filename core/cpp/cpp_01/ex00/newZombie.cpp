@@ -2,9 +2,9 @@
 
 Zombie* newZombie(std::string name)
 {
-    Zombie *zombie;
+	Zombie *zombie;
 
 	zombie = new Zombie;
-    zombie->setName(name);
-    return zombie;
+	zombie->setName(name);
+	return zombie;
 }

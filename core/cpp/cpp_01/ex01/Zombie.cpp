@@ -1,18 +1,20 @@
 #include "Zombie.hpp"
 #include <iostream>
 
+
 Zombie::Zombie() {}
-Zombie::~Zombie() 
+
+Zombie::~Zombie()
 {
-    std::cout << name << " is destroyed." << std::endl;
+	std::cout << name << " is vanished." << std::endl;
 }
-void Zombie::setName(std::string name) 
+
+void Zombie::setName(std::string name)
 {
-    this->name = name;
+	this->name = name;
 }
+
 void Zombie::announce(void)
 {
-    std::cout << name
-              << ": BraiiiiiiinnnzzzZ..."
-              << std::endl;
+	std::cout << name << ": BraiiiiiiinnnzzzZ..." << std::endl;
 }
